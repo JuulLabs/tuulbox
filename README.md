@@ -289,6 +289,9 @@ sdk env
 > [!NOTE]
 > If not using [SDKMAN!], be sure the JDK version specified in [`.sdkmanrc`] is installed, as Gradle
 > [toolchain automatic downloading is disabled] for this project.
+>
+> Gradle 9 also needs a JDK 17+ JVM to *run* the build. Install that separately (or let CI provide it);
+> [`.sdkmanrc`] / `jvm-toolchain` stay on 11 so published JVM artifacts remain Java 11-compatible.
 
 # License
 
