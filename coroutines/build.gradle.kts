@@ -33,7 +33,6 @@ kotlin {
             disable += "GradleDependency"
         }
     }
-    macosX64()
     macosArm64()
     iosX64()
     iosArm64()
