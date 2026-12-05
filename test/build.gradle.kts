@@ -11,7 +11,6 @@ kotlin {
 
     jvm()
     js().browser()
-    macosX64()
     macosArm64()
     iosX64()
     iosArm64()

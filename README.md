@@ -232,7 +232,7 @@ repositories {
 kotlin {
     jvm() // and/or android()
     js().browser() // and/or js().node()
-    macosX64()
+    macosArm64()
 
     sourceSets {
         val commonMain by getting {
