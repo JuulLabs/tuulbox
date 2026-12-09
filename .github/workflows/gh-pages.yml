@@ -15,12 +15,6 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           java-version-file: .sdkmanrc
-      # Gradle 9 requires a 17+ JVM to run.
-      # TODO: Remove when toolchain is >= 17.
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 17
       - uses: gradle/actions/setup-gradle@v6
 
       - run: ./gradlew dokkaGenerate
