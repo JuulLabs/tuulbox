@@ -4,10 +4,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.transformLatest
-import kotlinx.datetime.asTimeSource
 import kotlin.math.pow
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import kotlin.time.TimeSource
 
 /**
@@ -116,12 +113,11 @@ public class Dynamic<T> internal constructor(
     private val timeSource: TimeSource,
     private val selector: (T) -> DelayStrategy,
 ) : DelayStrategy {
-    @OptIn(ExperimentalTime::class)
     @Deprecated("Use https://github.com/michaelbull/kotlin-retry instead.")
     public constructor(
         trigger: Flow<T>,
         selector: (T) -> DelayStrategy,
-    ) : this(trigger, Clock.System.asTimeSource(), selector)
+    ) : this(trigger, TimeSource.Monotonic, selector)
 
     @Deprecated("Use https://github.com/michaelbull/kotlin-retry instead.")
     override suspend fun await(iteration: Int, elapsedMillis: Long) {
