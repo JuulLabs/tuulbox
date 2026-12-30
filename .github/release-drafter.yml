@@ -13,7 +13,7 @@ categories:
     labels:
       - 'maintenance'
       - 'renovate'
-change-template: '- $TITLE (#$NUMBER)'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE)'
 exclude-labels:
   - 'skip-changelog'
 version-resolver:
